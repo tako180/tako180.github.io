@@ -211,8 +211,8 @@ $('copyJson').onclick=()=>navigator.clipboard.writeText($('jsonOut').textContent
 
 <script>
 (async()=>{try{
- const parts=9;let b64='';
- for(let i=0;i<parts;i++){const r=await fetch('audio-'+i+'.txt');if(!r.ok)throw new Error(r.status);b64+=(await r.text()).trim();}
+ const parts=8;let b64='';
+ for(let i=0;i<parts;i++){const r=await fetch('audio-wav320-'+i+'.txt');if(!r.ok)throw new Error(r.status);b64+=(await r.text()).trim();}
  const bin=atob(b64);const bytes=new Uint8Array(bin.length);
  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
  const url=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
